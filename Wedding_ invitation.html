@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff5f7;
+    overflow-x:hidden;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.55)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    color:white;
+}
+
+.hero-content{
+    animation:fadeUp 2s ease;
+}
+
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:90px;
+    margin-bottom:10px;
+    text-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.hero h2{
+    font-size:32px;
+    font-weight:300;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.date-box{
+    display:inline-block;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(10px);
+    padding:15px 35px;
+    border-radius:20px;
+    font-size:22px;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* FLOATING HEARTS */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    top:0;
+    left:0;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-100px;
+    color:#ffb6c1;
+    animation:float 10s linear infinite;
+    font-size:25px;
+}
+
+.hearts span:nth-child(1){
+    left:10%;
+    animation-duration:8s;
+}
+
+.hearts span:nth-child(2){
+    left:25%;
+    animation-duration:12s;
+}
+
+.hearts span:nth-child(3){
+    left:40%;
+    animation-duration:10s;
+}
+
+.hearts span:nth-child(4){
+    left:60%;
+    animation-duration:14s;
+}
+
+.hearts span:nth-child(5){
+    left:80%;
+    animation-duration:9s;
+}
+
+/* MESSAGE SECTION */
+
+.message{
+    padding:90px 20px;
+    text-align:center;
+    background:white;
+    color:#444;
+}
+
+.message h2{
+    font-size:55px;
+    color:#e91e63;
+    margin-bottom:30px;
+    font-family:'Great Vibes',cursive;
+}
+
+.message p{
+    max-width:850px;
+    margin:auto;
+    font-size:22px;
+    line-height:2;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    padding:80px 20px;
+    text-align:center;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    color:white;
+}
+
+.countdown h2{
+    font-size:50px;
+    margin-bottom:40px;
+}
+
+.timer{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:white;
+    color:#ff4081;
+    width:150px;
+    padding:30px 10px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.box h3{
+    font-size:50px;
+}
+
+.box p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* GALLERY */
+
+.gallery{
+    background:#fff;
+    padding:90px 20px;
+    text-align:center;
+}
+
+.gallery h2{
+    font-size:55px;
+    color:#e91e63;
+    margin-bottom:50px;
+    font-family:'Great Vibes',cursive;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.5s;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.04);
+}
+
+/* LOCATION SECTION */
+
+.location{
+    padding:90px 20px;
+    background:linear-gradient(to right,#fff0f5,#ffe4ec);
+    text-align:center;
+}
+
+.location h2{
+    font-size:55px;
+    color:#e91e63;
+    margin-bottom:40px;
+    font-family:'Great Vibes',cursive;
+}
+
+.location-card{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:40px 30px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.location-card h3{
+    color:#ff4081;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.location-card p{
+    color:#555;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.location-card a{
+    display:inline-block;
+    text-decoration:none;
+    background:#ff4081;
+    color:white;
+    padding:14px 28px;
+    border-radius:40px;
+    font-size:18px;
+    transition:0.4s;
+    margin-bottom:30px;
+}
+
+.location-card a:hover{
+    transform:scale(1.05);
+    background:#e91e63;
+}
+
+.map-box{
+    margin-top:20px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    text-align:center;
+    padding:25px;
+    color:white;
+    font-size:18px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:60px;
+}
+
+.hero h2{
+    font-size:24px;
+}
+
+.message h2,
+.gallery h2,
+.countdown h2,
+.location h2{
+    font-size:40px;
+}
+
+.message p{
+    font-size:18px;
+}
+
+.box{
+    width:130px;
+}
+
+.box h3{
+    font-size:38px;
+}
+
+.gallery-grid img{
+    height:300px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hearts">
+<span>❤</span>
+<span>❤</span>
+<span>❤</span>
+<span>❤</span>
+<span>❤</span>
+</div>
+
+<div class="hero-content">
+
+<h1>Hafsa Bhanu ❤️ Mohammed Sohail</h1>
+
+<h2>Together Forever</h2>
+
+<p>A beautiful new chapter begins...</p>
+
+<div class="date-box">
+📅 Nikha: 4 June 2026
+</div>
+
+</div>
+
+</section>
+
+<!-- MESSAGE -->
+
+<section class="message">
+
+<h2>Wedding Wishes</h2>
+
+<p>
+Dear Sister, <br><br>
+
+May your marriage be filled with endless love,
+beautiful moments, happiness, laughter,
+and unforgettable memories. 💖<br><br>
+
+You deserve all the joy in the world and
+I pray your new journey becomes magical every day.
+✨💍
+</p>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="countdown">
+
+<h2>Countdown To The Big Day ⏳</h2>
+
+<div class="timer">
+
+<div class="box">
+<h3 id="days">00</h3>
+<p>Days</p>
+</div>
+
+<div class="box">
+<h3 id="hours">00</h3>
+<p>Hours</p>
+</div>
+
+<div class="box">
+<h3 id="minutes">00</h3>
+<p>Minutes</p>
+</div>
+
+<div class="box">
+<h3 id="seconds">00</h3>
+<p>Seconds</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery">
+
+<h2>Beautiful Memories 📸</h2>
+
+<div class="gallery-grid">
+
+
+
+</div>
+
+</section>
+
+<!-- LOCATION -->
+
+<section class="location">
+
+<h2>Wedding Venue 📍</h2>
+
+<div class="location-card">
+
+<h3>Friends Function Hall</h3>
+
+<p>
+Committee Road,<br>
+Yemmiganur, Kurnool
+</p>
+
+<a 
+href="https://maps.google.com/?q=Friends+Function+Hall+Yemmiganur"
+target="_blank">
+
+View Location on Google Maps
+
+</a>
+
+<div class="map-box">
+
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.605990617878!2d77.47275497447693!3d15.771969347328504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb641000f71c26b%3A0xadc1ffaa0cae84e8!2sFriends%20Function%20Hall!5e0!3m2!1sen!2sin!4v1779518858489!5m2!1sen!2sin"
+width="100%"
+height="350"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+Made with ❤️ for my lovely sister
+</footer>
+
+<script>
+
+const weddingDate = new Date("June 4, 2026 00:00:00").getTime();
+
+setInterval(() => {
+
+const now = new Date().getTime();
+
+const distance = weddingDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+const hours = Math.floor(
+(distance % (1000 * 60 * 60 * 24))
+/ (1000 * 60 * 60)
+);
+
+const minutes = Math.floor(
+(distance % (1000 * 60 * 60))
+/ (1000 * 60)
+);
+
+const seconds = Math.floor(
+(distance % (1000 * 60))
+/ 1000
+);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
